@@ -96,10 +96,10 @@
     .project-card {
       display: flex; flex-direction: column; min-width: 0; padding: 19px;
       border: 1px solid var(--line); border-radius: 18px; background: var(--page);
-      transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+      transition: transform .2s ease, border-color .2s ease, background .2s ease, box-shadow .2s ease;
     }
-    .project-card:hover, .project-card:focus-within {
-      transform: translateY(-3px); border-color: var(--accent);
+    .project-card:hover, .project-card:active, .project-card:focus-within {
+      transform: translateY(-3px); border-color: var(--accent); background: var(--accent-soft);
       box-shadow: 0 0 0 3px var(--accent-soft), 0 14px 28px rgba(35,42,73,.12);
     }
     .project-card h3 { margin: 0 0 9px; font-size: .98rem; line-height: 1.35; }
