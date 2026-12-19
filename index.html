@@ -68,6 +68,20 @@
     .eyebrow { margin: 0 0 8px; color: var(--accent); font-size: .75rem; font-weight: 750; letter-spacing: .15em; text-transform: uppercase; }
     h1 { margin: 0; font-size: clamp(2rem, 8vw, 2.8rem); line-height: 1.08; letter-spacing: -.045em; }
     .role { margin: 12px 0 0; color: var(--muted); font-size: 1.08rem; }
+    .contact-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 22px; }
+    .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    .email { min-width: 0; color: var(--muted); font-size: .9rem; overflow-wrap: anywhere; }
+    .copy-button {
+      flex: 0 0 auto; padding: 10px 15px; border: 1px solid var(--accent); border-radius: 12px;
+      color: #fff; background: #6558e8; font: inherit; font-size: .88rem; font-weight: 650;
+      cursor: pointer; transition: background .2s, transform .2s, box-shadow .2s;
+      box-shadow: 0 5px 14px rgba(101,88,232,.18);
+    }
+    [data-theme="dark"] .copy-button { color: #17152c; background: #a69cff; border-color: #a69cff; }
+    .copy-button:hover { transform: translateY(-1px); box-shadow: 0 8px 18px rgba(101,88,232,.25); }
+    .copy-button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .copy-button:active { transform: translateY(0); }
+    @media (max-width: 420px) { .contact-row { align-items: stretch; flex-direction: column; } .copy-button { width: 100%; } }
     .divider { height: 1px; margin: 30px 0 25px; background: var(--line); }
     h2 { margin: 0 0 15px; font-size: .9rem; letter-spacing: .02em; }
     .skills { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -88,6 +102,11 @@
     <p class="eyebrow">Personal profile</p>
     <h1>Abdula Shihab B.</h1>
     <p class="role">AI Engineer | Software Engineer | Operational Expert</p>
+    <div class="contact-row">
+      <span class="email">abdulshihab6493@gmail.com</span>
+      <button class="copy-button" id="copyEmail" type="button">Copy Email</button>
+    </div>
+    <span id="copyStatus" class="visually-hidden" aria-live="polite"></span>
     <div class="divider"></div>
     <section aria-labelledby="skillsHeading">
       <h2 id="skillsHeading">Technical skills</h2>
@@ -120,6 +139,39 @@
     }
 
     setTheme(savedTheme || (systemPrefersDark ? 'dark' : 'light'));
+    const copyButton = document.getElementById('copyEmail');
+    const copyStatus = document.getElementById('copyStatus');
+    let copyResetTimer;
+
+    async function copyEmail() {
+      const email = 'abdulshihab6493@gmail.com';
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(email);
+        } else {
+          const temporaryInput = document.createElement('textarea');
+          temporaryInput.value = email;
+          temporaryInput.setAttribute('readonly', '');
+          temporaryInput.style.position = 'fixed';
+          temporaryInput.style.opacity = '0';
+          document.body.appendChild(temporaryInput);
+          temporaryInput.select();
+          const copied = document.execCommand('copy');
+          temporaryInput.remove();
+          if (!copied) throw new Error('Clipboard copy failed');
+        }
+        copyButton.textContent = 'Copied!';
+        copyStatus.textContent = 'Email address copied to clipboard.';
+      } catch (error) {
+        copyButton.textContent = 'Copy failed';
+        copyStatus.textContent = 'Could not copy the email address.';
+      }
+      clearTimeout(copyResetTimer);
+      copyResetTimer = setTimeout(() => { copyButton.textContent = 'Copy Email'; }, 2000);
+    }
+
+    copyButton.addEventListener('click', copyEmail);
+
     toggle.addEventListener('click', () => {
       const nextTheme = root.dataset.theme === 'dark' ? 'light' : 'dark';
       setTheme(nextTheme);
