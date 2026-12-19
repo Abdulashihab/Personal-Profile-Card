@@ -2,6 +2,10 @@
 
 A responsive, single-page profile card built with plain HTML, CSS, and JavaScript. It runs directly in a web browser and does not need a build step or package installation.
 
+## Live demo
+
+[View the live profile card](https://personal-profile-card-shsx.onrender.com)
+
 ## Features
 
 - Responsive profile layout for desktop and mobile screens.
@@ -27,3 +31,8 @@ There are no external libraries or dependencies.
 3. Double-click `index.html` to open it in your default browser.
 
 You can also right-click `index.html`, choose **Open with**, and select a browser. No local server is required.
+
+
+## Render deployment
+
+This project is deployed as a [Render Static Site](https://render.com/docs/static-sites). Since it is plain HTML, CSS, and JavaScript, it needs no build command; configure the publish directory as the repository root directory. Render can redeploy the site automatically when changes are pushed to its connected branch.
